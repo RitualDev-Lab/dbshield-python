@@ -45,13 +45,13 @@ dependencies = []
 dev = [
     "pytest>=7.0.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.5"
+    "ruff>=0.17.6"
 ]
 langchain = [
     "langchain-core>=1.7.7"
 ]
 crewai = [
-    "crewai>=1.15.39"
+    "crewai>=1.15.45"
 ]
 llamaindex = [
     "llama-index-core>=0.14.25"
