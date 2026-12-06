@@ -60,6 +60,9 @@ jobs:
     needs:
       - build
     runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/dbshield-defense
     permissions:
       contents: read
       id-token: write
@@ -71,10 +74,22 @@ jobs:
           name: python-package-distributions
           path: dist/
 
-      - name: Publish distribution 📦 to PyPI
+      - name: Publish distribution 📦 to PyPI (API Token)
+        if: env.HAS_PYPI_TOKEN == 'true'
+        env:
+          HAS_PYPI_TOKEN: ${{ secrets.PYPI_API_TOKEN != '' }}
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.12.4
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
+          skip-existing: true
+
+      - name: Publish distribution 📦 to PyPI (OIDC Trusted Publishing)
+        if: env.HAS_PYPI_TOKEN != 'true'
+        env:
+          HAS_PYPI_TOKEN: ${{ secrets.PYPI_API_TOKEN != '' }}
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.12.4
+        with:
+          skip-existing: true
 
   create-release:
     name: Create GitHub Release with SBOM Artifacts
