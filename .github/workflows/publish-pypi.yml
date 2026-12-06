@@ -34,7 +34,7 @@ jobs:
         with:
           path: ./
           format: 'cyclonedx-json'
-          output-file: 'dist/dbshield-python-cyclonedx.sbom.json'
+          output-file: 'sbom/dbshield-python-cyclonedx.sbom.json'
           artifact-name: 'dbshield-python-cyclonedx.sbom.json'
           upload-artifact: true
           upload-release-assets: false
@@ -44,7 +44,7 @@ jobs:
         with:
           path: ./
           format: 'spdx-json'
-          output-file: 'dist/dbshield-python-spdx.sbom.json'
+          output-file: 'sbom/dbshield-python-spdx.sbom.json'
           artifact-name: 'dbshield-python-spdx.sbom.json'
           upload-artifact: true
           upload-release-assets: false
@@ -106,6 +106,18 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: python-package-distributions
+          path: dist/
+
+      - name: Download CycloneDX SBOM
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dbshield-python-cyclonedx.sbom.json
+          path: dist/
+
+      - name: Download SPDX SBOM
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dbshield-python-spdx.sbom.json
           path: dist/
 
       - name: Create GitHub Release
