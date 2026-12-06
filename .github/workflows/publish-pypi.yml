@@ -27,7 +27,9 @@ jobs:
         run: python3 -m pip install --require-hashes -r requirements-build.txt
 
       - name: Build a binary wheel and a source tarball
-        run: python3 -m build
+        run: |
+          python3 -m build
+          mkdir -p sbom
 
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
