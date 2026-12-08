@@ -3,9 +3,9 @@ requires = ["setuptools>=84.2.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dbshield-defense"
+name = "dbshield-defense-mirror"
 version = "0.2.3"
-description = "SQL AST firewall, PII masking & wire proxy Python SDK for AI agents (LangChain, CrewAI, SQLAlchemy)."
+description = "Mirror repository meta-package for dbshield-defense (canonical source lives in RitualDev-Lab/DBShield)."
 readme = "README.md"
 authors = [
     { name = "RitualDev Studio", email = "developer@ritualdev.in" },
@@ -45,7 +45,9 @@ classifiers = [
     "Typing :: Typed"
 ]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "dbshield-defense>=0.2.3",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -66,15 +68,16 @@ sqlalchemy = [
     "sqlalchemy>=2.0.58"
 ]
 all = [
-    "dbshield-defense[langchain,crewai,llamaindex,sqlalchemy]"
+    "dbshield-defense-mirror[langchain,crewai,llamaindex,sqlalchemy]"
 ]
 
 [project.urls]
 Homepage = "https://ritualdev.in/dbshield"
 Documentation = "https://ritualdev.in/docs"
 TrustCenter = "https://ritualdev.in/trust"
-Repository = "https://github.com/RitualDev-Lab/dbshield-python"
-Issues = "https://github.com/RitualDev-Lab/dbshield-python/issues"
+Repository = "https://github.com/RitualDev-Lab/DBShield"
+Issues = "https://github.com/RitualDev-Lab/DBShield/issues"
+Mirror = "https://github.com/RitualDev-Lab/dbshield-python"
 
 [tool.setuptools.packages.find]
 where = ["src"]
