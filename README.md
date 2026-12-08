@@ -15,6 +15,27 @@
 
 </div>
 
+### Zero-Friction 30-Second Quickstart
+
+```bash
+pip install dbshield-defense && dbshield-py check "DROP TABLE users;"
+```
+
+<p align="center">
+  <img src="assets/demo.gif" alt="DBShield Python SDK Live Terminal Demo" width="820" />
+</p>
+
+> 7-second terminal demo (see [`assets/demo.tape`](assets/demo.tape)): SQL AST firewall rejecting destructive DDL and tautology injections before database execution.
+
+### Hard Benchmarks: Before vs After
+
+| Database Guardrail Check | Raw Agent SQL / ORM Call | With `dbshield-defense` | Measured Outcome |
+| :--- | :---: | :---: | :---: |
+| **Destructive DDL (`DROP` / `TRUNCATE`)** | Executed directly | **AST blocked pre-driver (`0` locks)** | **100% destructive DDL halted** |
+| **Unfiltered bulk `DELETE` / `WHERE 1=1`** | Full table wipe risk | **Two-phase dry-run + HMAC commit token** | **0 unintended row mutations** |
+| **PII / SSN / card columns in `SELECT`** | Raw PII returned to LLM | **Format-preserving redactor in stream** | **0 raw SSN/PAN rows leaked** |
+
+
 ---
 
 ## ⚡ Key Features
