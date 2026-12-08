@@ -159,6 +159,25 @@ safe_response = transform.postprocess_response("Query returned user SSN 000-12-3
 
 ---
 
+## ⚙️ Configuration
+
+Configure air-gapped enforcement, safety tiers (`STRICT`, `BALANCED`, `AUDIT_ONLY`), and Slack approval webhooks:
+
+```bash
+export DBSHIELD_AIR_GAPPED=1
+export DBSHIELD_SAFETY_TIER=BALANCED
+```
+
+## ⚖️ Comparison with Alternatives
+
+| Capability | `dbshield-defense` | Regex SQL Filters | Static Read-Only Roles |
+| :--- | :---: | :---: | :---: |
+| **AST DDL & `WHERE 1=1` tautology detection** | ✅ Full SQL AST | ❌ Bypassable | ⚠️ No safe writes |
+| **Automatic PII redaction on result rows** | ✅ SSN, Email, Keys | ❌ None | ❌ None |
+| **LangChain / CrewAI / SQLAlchemy hooks** | ✅ Native integrations | ❌ Manual | ❌ N/A |
+
+---
+
 ## 🔒 Security & Compliance
 
 - **Zero Cloud Exfiltration**: Runs 100% locally with `DBSHIELD_AIR_GAPPED=1`.
