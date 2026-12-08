@@ -11,9 +11,11 @@
 
 > Enterprise-grade Database Guardrail & Wire Proxy Python SDK for Autonomous AI Agents built with LangChain, CrewAI, LlamaIndex, and SQLAlchemy.
 
-[Documentation](https://ritualdev.in/docs) • [Web Portal](https://ritualdev.in) • [Trust Center](https://ritualdev.in/trust) • [Issues](https://github.com/RitualDev-Lab/dbshield-python/issues)
+[Documentation](https://ritualdev.in/docs) • [Web Portal](https://ritualdev.in) • [Trust Center](https://ritualdev.in/trust) • [Canonical Repo](https://github.com/RitualDev-Lab/DBShield) • [Issues](https://github.com/RitualDev-Lab/DBShield/issues)
 
 </div>
+
+> **Canonical Source Notice:** The canonical PyPI package `dbshield-defense` is built and published exclusively from [`RitualDev-Lab/DBShield`](https://github.com/RitualDev-Lab/DBShield/tree/main/sdks/python). This repository is a verification mirror (`dbshield-defense-mirror`) and does not publish independently to PyPI.
 
 ### Zero-Friction 30-Second Quickstart
 
