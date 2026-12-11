@@ -46,7 +46,7 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "dbshield-defense>=0.2.3",
+    "dbshield-defense>=0.2.3,<0.3.0",
 ]
 
 [project.optional-dependencies]
@@ -56,16 +56,16 @@ dev = [
     "ruff>=0.17.6"
 ]
 langchain = [
-    "langchain-core>=1.7.7"
+    "langchain-core>=1.7.7,<2.0.0"
 ]
 crewai = [
-    "crewai>=1.15.47"
+    "crewai>=1.15.47,<2.0.0"
 ]
 llamaindex = [
-    "llama-index-core>=0.14.25"
+    "llama-index-core>=0.14.25,<1.0.0"
 ]
 sqlalchemy = [
-    "sqlalchemy>=2.0.58"
+    "sqlalchemy>=2.0.58,<3.0.0"
 ]
 all = [
     "dbshield-defense-mirror[langchain,crewai,llamaindex,sqlalchemy]"
